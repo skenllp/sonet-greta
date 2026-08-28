@@ -1,10 +1,69 @@
 (function () {
   "use strict";
 
-  /* ---------- Opening invitation ---------- */
+  /* ---------- Loading screen -> Cover screen -> Open invitation ---------- */
+  var loader = document.getElementById("loader");
   var opening = document.getElementById("cover");
   var openBtn = document.getElementById("openInvitationBtn");
   var site = document.getElementById("site");
+  var bgMusic = document.getElementById("bgMusic");
+
+  document.documentElement.classList.add("no-scroll");
+  document.body.classList.add("no-scroll");
+
+  /* Falling petals inside the cover screen, matching the reference's
+     randomized petal field (14 petals, 4 gold/rose/sage tones). */
+  function buildPetals() {
+    var field = document.getElementById("petalField");
+    if (!field) return;
+    var colors = ["#e2cf9c", "#cfa3a3", "#a9bb98", "#d4bc7c"];
+    var count = 14;
+    for (var i = 0; i < count; i++) {
+      var left = (i * 100) / count + Math.random() * (100 / count);
+      var delay = Math.random() * 12;
+      var duration = 11 + Math.random() * 8;
+      var size = 10 + Math.random() * 8;
+      var swayDuration = duration;
+      var color = colors[i % colors.length];
+
+      var petal = document.createElement("div");
+      petal.className = "petal";
+      petal.style.left = left + "%";
+      petal.style.width = size + "px";
+      petal.style.height = size + "px";
+      petal.style.animationDuration = duration + "s, " + swayDuration + "s";
+      petal.style.animationDelay = delay + "s, " + delay + "s";
+
+      petal.innerHTML =
+        '<svg width="100%" height="100%" viewBox="0 0 24 24" fill="' +
+        color +
+        '" style="opacity:.9">' +
+        [0, 72, 144, 216, 288]
+          .map(function (rot) {
+            return (
+              '<ellipse cx="12" cy="6.8" rx="3" ry="4.6" transform="rotate(' +
+              rot +
+              ' 12 12)"></ellipse>'
+            );
+          })
+          .join("") +
+        '<circle cx="12" cy="12" r="2.1" fill="#9c7f3a"></circle></svg>';
+      field.appendChild(petal);
+    }
+  }
+  buildPetals();
+
+  /* Loading screen shows for ~2.2s (matching the reference timing),
+     then fades into the cover screen. */
+  setTimeout(function () {
+    if (loader) {
+      loader.classList.add("fade-out");
+      setTimeout(function () {
+        loader.classList.add("gone");
+      }, 800);
+    }
+    if (opening) opening.classList.add("visible");
+  }, 2200);
 
   function openInvitation() {
     document.documentElement.classList.remove("no-scroll");
@@ -12,14 +71,38 @@
     opening.classList.add("closed");
     site.classList.remove("site-hidden");
     site.classList.add("revealed");
+    if (bgMusic) {
+      bgMusic.play().catch(function () {});
+      var musicBtn = document.getElementById("musicBtn");
+      var icOn = document.getElementById("icOn");
+      var icOff = document.getElementById("icOff");
+      if (icOn) icOn.style.display = "";
+      if (icOff) icOff.style.display = "none";
+    }
     setTimeout(function () {
       opening.setAttribute("aria-hidden", "true");
+      opening.classList.add("gone");
     }, 900);
   }
 
   if (openBtn) {
     openBtn.addEventListener("click", openInvitation);
   }
+
+  /* ---------- Save the Date: tap envelope to reveal ---------- */
+  var stdTapBtn = document.getElementById("stdTapBtn");
+  var stdEnv = document.getElementById("stdEnv");
+  var stdCard = document.getElementById("stdCard");
+  var stdCalDiv = document.getElementById("stdCalDiv");
+
+  function revealDate() {
+    if (stdCard) stdCard.classList.add("open");
+    if (stdEnv) stdEnv.classList.add("faded");
+    if (stdTapBtn) stdTapBtn.style.display = "none";
+    if (stdCalDiv) stdCalDiv.style.display = "block";
+  }
+  if (stdTapBtn) stdTapBtn.addEventListener("click", revealDate);
+  if (stdEnv) stdEnv.addEventListener("click", revealDate);
 
   /* ---------- Scroll reveal ---------- */
   var revealEls = document.querySelectorAll(".reveal");

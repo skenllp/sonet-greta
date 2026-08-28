@@ -1,6 +1,6 @@
 ﻿/* ============================================================
    SONET & GRETA — Wedding Website
-   Design: 1:1 clone of Eldhos & Anitta reference design
+   Opening & hero match the eldhos-anitta reference build
    ============================================================ */
 
 :root {
@@ -25,6 +25,7 @@
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
+html.no-scroll, body.no-scroll { overflow: hidden; height: 100%; }
 body {
   font-family: var(--font-sans);
   color: var(--sage-900);
@@ -64,186 +65,212 @@ a { color: inherit; text-decoration: none; }
 .reveal.in { opacity: 1; transform: translateY(0); }
 
 /* ============================================================
-   COVER SCREEN
+   LOADING SCREEN  (matches reference loader exactly)
+   ============================================================ */
+.loader-screen {
+  position: fixed; inset: 0; z-index: 300;
+  background: var(--ivory);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  transition: opacity .8s ease-in-out;
+}
+.loader-screen.fade-out { opacity: 0; pointer-events: none; }
+.loader-screen.gone { display: none; }
+.loader-icon {
+  width: 3.5rem; height: 3.5rem; color: var(--gold-500);
+  animation: loaderIconIn 1s ease-out both;
+}
+.loader-icon svg { width: 100%; height: 100%; }
+@keyframes loaderIconIn {
+  from { opacity: 0; transform: scale(.6) translateY(10px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+.loader-names {
+  margin-top: 1.5rem;
+  font-family: var(--font-script);
+  font-size: clamp(2rem, 7vw, 3rem);
+  color: var(--sage-900);
+  animation: loaderNamesIn 1.1s ease-out .35s both;
+}
+.loader-amp { color: var(--gold-500); font-family: var(--font-serif); font-size: .8em; margin: 0 .1em; }
+@keyframes loaderNamesIn {
+  from { opacity: 0; transform: scale(.92); }
+  to   { opacity: 1; transform: scale(1); }
+}
+.loader-text {
+  margin-top: 1.25rem;
+  font-family: var(--font-sans); font-size: .75rem;
+  letter-spacing: .3em; text-transform: uppercase;
+  color: var(--sage-700);
+  animation: loaderTextIn .8s ease .8s both;
+}
+@keyframes loaderTextIn { from { opacity: 0; } to { opacity: 1; } }
+.loader-bar {
+  margin-top: 1rem; width: 10rem; height: 1px;
+  background: var(--sage-50); overflow: hidden;
+}
+.loader-bar-fill {
+  height: 100%; width: 100%; background: var(--gold-500);
+  animation: loaderBarSlide 1.2s ease-in-out infinite;
+}
+@keyframes loaderBarSlide {
+  from { transform: translateX(-100%); }
+  to   { transform: translateX(100%); }
+}
+
+/* ============================================================
+   COVER SCREEN  (matches reference: cream bg, dual gold frame,
+   four corner ornaments, falling petals, bordered card)
    ============================================================ */
 .cover-screen {
   position: fixed; inset: 0; z-index: 200;
-  background: #f5f2ea;
+  background: var(--cream);
   display: flex; align-items: center; justify-content: center;
-  border: 8px solid #d4bc7c;
-  outline: 2px solid #f5f2ea;
-  outline-offset: -16px;
-  transition: opacity .9s var(--ease), visibility .9s var(--ease);
   overflow: hidden;
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transition: opacity .3s ease;
 }
-.cover-screen.closed { opacity: 0; visibility: hidden; pointer-events: none; }
-.cover-screen.gone { opacity: 0; visibility: hidden; pointer-events: none; }
+.cover-screen.visible { opacity: 1; visibility: visible; pointer-events: auto; }
+.cover-screen.closed {
+  opacity: 0; transform: scale(1.06);
+  transition: opacity .9s cubic-bezier(.4,0,.2,1), transform .9s cubic-bezier(.4,0,.2,1), visibility .9s;
+  visibility: hidden; pointer-events: none;
+}
+.cover-screen.gone { display: none; }
 
-/* Ornamental corner borders */
-.cover-border {
-  position: absolute; width: 100px; height: 100px;
+/* Dual gold border frame */
+.cover-frame-outer {
+  position: absolute; inset: .75rem; border: 1px solid rgba(212,188,124,.7);
+  pointer-events: none; z-index: 5;
+}
+.cover-frame-inner {
+  position: absolute; inset: 1.15rem; border: 1px solid rgba(226,207,156,.5);
+  pointer-events: none; z-index: 5;
+}
+@media (min-width: 640px) {
+  .cover-frame-outer { inset: 1rem; }
+  .cover-frame-inner { inset: 1.35rem; }
+}
+
+/* Four corner ornaments (quarter-arc + branch + petals) */
+.corner-orn {
+  position: absolute; width: 5rem; height: 5rem;
+  fill: none; stroke: var(--gold-400); stroke-width: 1.6;
   pointer-events: none; z-index: 10;
 }
-.cb-tl { top: 0; left: 0; }
-.cb-tr { top: 0; right: 0; }
-.cb-bl { bottom: 0; left: 0; }
-.cb-br { bottom: 0; right: 0; }
-
-/* Create ornamental corners with curved branches */
-.cover-border::before,
-.cover-border::after {
-  content: '';
-  position: absolute;
-  background: #c5a557;
+@media (min-width: 640px) { .corner-orn { width: 7rem; height: 7rem; } }
+.corner-orn .orn-dots, .corner-orn .orn-buds { fill: currentColor; stroke: none; }
+.corner-orn .orn-buds { color: var(--rose); }
+.corner-orn circle { fill: currentColor; stroke: none; }
+.c-tl { top: .75rem; left: .75rem; }
+.c-tr { top: .75rem; right: .75rem; transform: scaleX(-1); }
+.c-bl { bottom: .75rem; left: .75rem; transform: scaleY(-1); }
+.c-br { bottom: .75rem; right: .75rem; transform: scale(-1,-1); }
+@media (min-width: 640px) {
+  .c-tl { top: 1rem; left: 1rem; }
+  .c-tr { top: 1rem; right: 1rem; }
+  .c-bl { bottom: 1rem; left: 1rem; }
+  .c-br { bottom: 1rem; right: 1rem; }
 }
 
-/* Top-left corner */
-.cb-tl::before {
-  top: 18px; left: 18px;
-  width: 60px; height: 2px;
-  border-radius: 2px;
+/* Falling petals */
+.petal-field { position: absolute; inset: 0; z-index: 6; pointer-events: none; overflow: hidden; }
+.petal {
+  position: absolute; top: -8vh; opacity: .9;
+  animation-name: petalFall, petalSway;
+  animation-timing-function: linear, ease-in-out;
+  animation-iteration-count: infinite, infinite;
 }
-.cb-tl::after {
-  top: 18px; left: 18px;
-  width: 2px; height: 60px;
-  border-radius: 2px;
+@keyframes petalFall {
+  from { transform: translateY(0) rotate(0deg); }
+  to   { transform: translateY(116vh) rotate(360deg); }
 }
-
-/* Top-right corner */
-.cb-tr::before {
-  top: 18px; right: 18px;
-  width: 60px; height: 2px;
-  border-radius: 2px;
-}
-.cb-tr::after {
-  top: 18px; right: 18px;
-  width: 2px; height: 60px;
-  border-radius: 2px;
+@keyframes petalSway {
+  0%, 100% { margin-left: 0; }
+  50% { margin-left: 20px; }
 }
 
-/* Bottom-left corner */
-.cb-bl::before {
-  bottom: 18px; left: 18px;
-  width: 60px; height: 2px;
-  border-radius: 2px;
-}
-.cb-bl::after {
-  bottom: 18px; left: 18px;
-  width: 2px; height: 60px;
-  border-radius: 2px;
-}
-
-/* Bottom-right corner */
-.cb-br::before {
-  bottom: 18px; right: 18px;
-  width: 60px; height: 2px;
-  border-radius: 2px;
-}
-.cb-br::after {
-  bottom: 18px; right: 18px;
-  width: 2px; height: 60px;
-  border-radius: 2px;
-}
-
-/* Scattered stars on cover */
-.cover-stars { position: absolute; inset: 0; pointer-events: none; z-index: 5; }
-.ds {
-  position: absolute; font-size: 14px; line-height: 1;
-  animation: twinkle 4s ease-in-out infinite;
-  opacity: 0.7;
-}
-.ds.gold { color: #c5a557; }
-.ds.sage { color: #a9bb98; }
-.ds.rose { color: #c5879a; }
-@keyframes twinkle {
-  0%,100% { opacity: .5; transform: scale(1) rotate(0deg); }
-  50%      { opacity: .9;  transform: scale(1.2) rotate(90deg); }
-}
-/* Stagger twinkle */
-.ds:nth-child(2) { animation-delay: .5s; }
-.ds:nth-child(3) { animation-delay: 1s; }
-.ds:nth-child(4) { animation-delay: 1.5s; }
-.ds:nth-child(5) { animation-delay: 2s; }
-.ds:nth-child(6) { animation-delay: 2.5s; }
-.ds:nth-child(7) { animation-delay: 3s; }
-.ds:nth-child(8) { animation-delay: .7s; }
-.ds:nth-child(9) { animation-delay: 1.2s; }
-.ds:nth-child(10) { animation-delay: 1.8s; }
-.ds:nth-child(11) { animation-delay: .3s; }
-.ds:nth-child(12) { animation-delay: 2.2s; }
-
-/* Cover content */
-.cover-content {
+/* Cover card container — exact reference spacing */
+.cover-card-container {
   display: flex; flex-direction: column; align-items: center;
-  justify-content: space-between; gap: 0;
-  width: min(100%, 680px); height: min(82vh, 650px);
-  padding: 3.5rem 2rem 3rem;
+  justify-content: space-between;
+  width: 100%; max-width: 28rem; height: 100%;
+  padding: 3.5rem 1.5rem 3rem;
   text-align: center;
-  animation: fadeUp 1.1s var(--ease) .2s both;
-  position: relative;
-  z-index: 10;
+  position: relative; z-index: 20;
 }
-@keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+@media (min-height: 700px) { .cover-card-container { padding: 4.5rem 1.5rem 3.75rem; } }
+@media (min-height: 800px) { .cover-card-container { padding: 5.5rem 1.75rem 4.5rem; } }
 
-.cover-quote {
-  font-family: var(--font-serif);
+.cover-top { display: flex; flex-direction: column; align-items: center; opacity: 0; animation: coverFadeUp .8s ease-out .15s both; }
+.cover-dove { width: 1.75rem; height: 1.75rem; color: var(--gold-500); margin-bottom: .9rem; }
+@media (min-width: 640px) { .cover-dove { width: 2rem; height: 2rem; } }
+.cover-dove svg { width: 100%; height: 100%; }
+.cover-verse {
+  font-family: var(--font-serif); font-style: italic;
+  font-size: clamp(.95rem, 2.4vw, 1.1rem); color: var(--sage-700);
+  max-width: 20rem; line-height: 1.55;
 }
-.cover-quote em {
-  font-size: clamp(1rem, 2.5vw, 1.2rem); 
-  color: #968374;
-  font-style: italic; 
-  letter-spacing: .01em;
-  line-height: 1.5;
+.cover-verse-ref {
+  margin-top: .4rem; font-family: var(--font-sans); font-size: .68rem;
+  letter-spacing: .28em; text-transform: uppercase; color: var(--gold-700); font-weight: 500;
 }
-.cover-quote .gold-rule { margin: .8rem auto; width: min(180px, 60%); }
-.cover-quote-src {
-  font-family: var(--font-sans); font-size: .75rem; letter-spacing: .22em;
-  color: #c5a557; text-transform: uppercase; font-weight: 500; margin-top: .5rem;
-}
+.cover-divider { display: flex; align-items: center; justify-content: center; gap: .75rem; margin-top: 1rem; width: 100%; }
+.cover-divider .cd-line { flex: 1; max-width: 5rem; height: 1px; background: linear-gradient(90deg, transparent, var(--gold-500), transparent); }
+.cd-icon { width: 1rem; height: 1rem; color: var(--gold-500); flex-shrink: 0; }
 
-.cover-names-block { text-align: center; flex: 1; display: flex; flex-direction: column; justify-content: center; }
-.cover-names {
+.cover-names-block {
+  display: flex; flex-direction: column; align-items: center;
+  justify-content: center; margin: auto 0; padding: .5rem 0;
+  opacity: 0; animation: coverFadeUp .8s ease-out .27s both;
+}
+.cover-couple-name {
   font-family: var(--font-script);
-  font-size: clamp(3.2rem, 10vw, 5.8rem);
-  color: #35422f; 
-  line-height: 1.15;
-  display: flex; align-items: center; justify-content: center; gap: .5em;
-  flex-wrap: wrap;
-  -webkit-text-stroke: .4px rgba(53,66,47,.3);
-  letter-spacing: .02em;
+  font-size: clamp(2.6rem, 8.5vw, 4.5rem);
+  line-height: 1.2; color: var(--sage-900);
+  -webkit-text-stroke: .55px var(--sage-900);
+  text-shadow: 0 0 .5px rgba(53,66,47,.4);
+  display: flex; align-items: center; justify-content: center;
+  white-space: nowrap;
 }
-.cover-amp {
-  font-family: var(--font-serif); font-weight: 400;
-  font-size: .45em; color: #c5a557;
-  -webkit-text-stroke: 0; letter-spacing: .08em;
-  margin: 0 .15em;
+.cover-ampersand {
+  display: inline-block; font-family: var(--font-serif); font-weight: 400;
+  font-size: .55em; color: var(--gold-500);
+  margin: 0 clamp(1.2rem, 4vw, 2.25rem);
+  vertical-align: middle; -webkit-text-stroke: 0; text-shadow: none;
 }
 .cover-label {
-  font-family: var(--font-sans); font-size: clamp(.65rem, 1.9vw, .85rem);
-  letter-spacing: .4em; text-transform: uppercase;
-  color: #968374; font-weight: 400;
-  margin-top: 1rem;
+  margin-top: .9rem; font-family: var(--font-sans); font-size: .8rem;
+  letter-spacing: .35em; text-transform: uppercase; color: var(--sage-700); font-weight: 400;
 }
 
-/* Open invitation button */
+/* Open invitation button — exact reference gradient/shadow */
 .open-invitation-btn {
   display: inline-flex; align-items: center; justify-content: center;
-  padding: 1.05rem 3.5rem;
-  background: #c5a557;
-  color: #fff;
-  border-radius: 50px;
+  min-width: 220px; padding: .85rem 2.5rem;
+  background: linear-gradient(135deg, #cfa85c 0%, #ba934b 100%);
+  color: #fff; border-radius: 9999px;
   font-family: var(--font-sans); font-size: .8rem; font-weight: 500;
-  letter-spacing: .35em; text-transform: uppercase;
-  box-shadow: 0 12px 30px -8px rgba(197,165,87,.45);
-  border: none;
-  transition: transform .22s var(--ease), box-shadow .22s var(--ease), background .22s;
+  letter-spacing: .22em; text-transform: uppercase;
+  box-shadow: 0 10px 24px -4px rgba(186,147,75,.45);
+  border: 1px solid rgba(255,255,255,.28);
+  transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+  cursor: pointer;
+  opacity: 0; animation: coverFadeUp .8s ease-out .39s both;
+}
+@media (min-width: 640px) {
+  .open-invitation-btn { min-width: 250px; padding: 1rem 3rem; font-size: .875rem; letter-spacing: .25em; }
 }
 .open-invitation-btn:hover {
-  background: #b89343;
-  transform: translateY(-2px) scale(1.02);
-  box-shadow: 0 16px 38px -8px rgba(197,165,87,.55);
+  background: linear-gradient(135deg, #b89343 0%, #a58133 100%);
+  box-shadow: 0 14px 30px -3px rgba(186,147,75,.55);
+  transform: scale(1.03);
 }
-.open-invitation-btn:active { transform: translateY(0) scale(.98); }
+.open-invitation-btn:active { transform: scale(.97); }
+
+@keyframes coverFadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
 
 /* ============================================================
    MAIN SITE
@@ -322,9 +349,9 @@ section {
   letter-spacing: .01em;
 }
 .s-bigtitle {
-  font-family: var(--font-sans); font-weight: 400;
-  font-size: clamp(1.6rem, 5vw, 2.4rem);
-  color: #35422f; letter-spacing: .35em; text-transform: uppercase;
+  font-family: var(--font-serif); font-weight: 600;
+  font-size: clamp(1.9rem, 5vw, 2.4rem);
+  color: #35422f; letter-spacing: .25em; text-transform: uppercase;
   margin: .8rem 0 1rem;
 }
 .s-sub {
@@ -362,8 +389,8 @@ section {
 }
 .s-with {
   font-family: var(--font-serif); font-style: italic;
-  color: #c5a557; font-size: 1.15rem;
-  letter-spacing: .1em; margin: .8rem 0;
+  color: #9c7f3a; font-size: clamp(1.3rem, 2.6vw, 1.6rem);
+  letter-spacing: .02em; margin: .5rem 0;
 }
 .s-bibleq {
   font-family: var(--font-serif); font-style: italic;
@@ -392,6 +419,8 @@ section {
   cursor: pointer;
 }
 .std-env:hover img { transform: scale(1.015); }
+.std-env { transition: opacity .5s var(--ease); }
+.std-env.faded { opacity: 0; pointer-events: none; }
 
 .std-card {
   position: absolute; inset: 0;
@@ -401,13 +430,17 @@ section {
     radial-gradient(at 90% 90%, rgba(197,165,87,.10), transparent 35%);
   border: 1px solid rgba(197,165,87,.55);
   border-radius: 4px;
-  padding: 2rem 1.5rem;
+  padding: .5rem;
+  display: flex; align-items: center; justify-content: center;
   opacity: 0; visibility: hidden;
   transform: translateY(20px);
   transition: opacity .6s var(--ease), transform .6s var(--ease), visibility .6s;
   overflow: hidden;
 }
 .std-card.open { opacity: 1; visibility: visible; transform: translateY(0); }
+.cal-card-img {
+  width: 100%; height: 100%; object-fit: contain; border-radius: 2px;
+}
 
 .cal-inner { text-align: center; }
 .cal-eyebrow {

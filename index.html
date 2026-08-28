@@ -8,22 +8,22 @@
   <meta name="theme-color" content="#35422f" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Sonet &amp; Greta" />
-  <meta property="og:url" content="https://sonet-greta.vercel.app/" />
+  <meta property="og:url" content="https://sonet-greta.onrender.com/" />
   <meta property="og:title" content="Sonet &amp; Greta | Wedding Invitation" />
   <meta property="og:description" content="Wedding Invitation of Sonet &amp; Greta — 12 September 2026" />
-  <meta property="og:image" content="https://sonet-greta.vercel.app/assets/img/og-preview.jpg" />
-  <meta property="og:image:secure_url" content="https://sonet-greta.vercel.app/assets/img/og-preview.jpg" />
+  <meta property="og:image" content="https://sonet-greta.onrender.com/assets/img/og-preview.jpg" />
+  <meta property="og:image:secure_url" content="https://sonet-greta.onrender.com/assets/img/og-preview.jpg" />
   <meta property="og:image:type" content="image/jpeg" />
-  <meta property="og:image:width" content="1212" />
-  <meta property="og:image:height" content="642" />
+  <meta property="og:image:width" content="1536" />
+  <meta property="og:image:height" content="1024" />
   <meta property="og:image:alt" content="Wedding invitation of Sonet &amp; Greta — tap to view the invitation" />
   <meta property="og:locale" content="en_IN" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:url" content="https://sonet-greta.vercel.app/" />
+  <meta name="twitter:url" content="https://sonet-greta.onrender.com/" />
   <meta name="twitter:title" content="Sonet &amp; Greta | Wedding Invitation" />
   <meta name="twitter:description" content="Wedding Invitation of Sonet &amp; Greta — 12 September 2026" />
-  <meta name="twitter:image" content="https://sonet-greta.vercel.app/assets/img/og-preview.jpg" />
-  <link rel="canonical" href="https://sonet-greta.vercel.app/" />
+  <meta name="twitter:image" content="https://sonet-greta.onrender.com/assets/img/og-preview.jpg" />
+  <link rel="canonical" href="https://sonet-greta.onrender.com/" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet" />
@@ -31,36 +31,46 @@
 </head>
 <body>
 
-<div id="cover" class="cover-screen">
-  <div class="cover-border cb-tl" aria-hidden="true"></div>
-  <div class="cover-border cb-tr" aria-hidden="true"></div>
-  <div class="cover-border cb-bl" aria-hidden="true"></div>
-  <div class="cover-border cb-br" aria-hidden="true"></div>
-  <div class="cover-stars" aria-hidden="true">
-    <span class="ds gold" style="top:8%;left:22%">✦</span>
-    <span class="ds sage" style="top:13%;left:67%">✦</span>
-    <span class="ds rose" style="top:23%;left:14%">✦</span>
-    <span class="ds gold" style="top:31%;left:79%">✦</span>
-    <span class="ds sage" style="top:44%;left:8%">✦</span>
-    <span class="ds rose" style="top:55%;left:88%">✦</span>
-    <span class="ds gold" style="top:66%;left:18%">✦</span>
-    <span class="ds sage" style="top:74%;left:73%">✦</span>
-    <span class="ds rose" style="top:82%;left:34%">✦</span>
-    <span class="ds gold" style="top:88%;left:81%">✦</span>
-    <span class="ds sage" style="top:19%;left:42%">✦</span>
-    <span class="ds gold" style="top:62%;left:55%">✦</span>
+<!-- LOADING SCREEN (matches reference: dove icon, script names, progress bar) -->
+<div id="loader" class="loader-screen">
+  <div class="loader-icon" aria-hidden="true">
+    <svg viewBox="0 0 64 64" fill="currentColor"><path d="M54 14c-6 0-10 3-13 7-2-6-8-10-16-10 3 2 5 5 5 9-8-2-16 1-22 8 6-2 11-2 15 0-6 3-10 9-11 17 5-6 11-9 17-9 8 0 14-4 17-10h10l4-6-6-2-1-4h1z"/></svg>
   </div>
-  <div class="cover-content">
-    <div class="cover-quote">
-      <em>"The Lord has made everything beautiful in His time."</em>
-      <div class="gold-rule sm"><span class="gr-line"></span><span class="gr-cross">&#10011;</span><span class="gr-line"></span></div>
-      <div class="cover-quote-src">ECCLESIASTES 3:11</div>
+  <h1 class="loader-names">Sonet <span class="loader-amp">&amp;</span> Greta</h1>
+  <p class="loader-text">Loading your invitation&hellip;</p>
+  <div class="loader-bar" aria-hidden="true"><div class="loader-bar-fill"></div></div>
+</div>
+
+<!-- OPENING COVER (matches reference: dual gold border frame, four corner ornaments, falling petals, bordered card) -->
+<div id="cover" class="cover-screen">
+  <div class="cover-frame-outer" aria-hidden="true"></div>
+  <div class="cover-frame-inner" aria-hidden="true"></div>
+
+  <svg class="corner-orn c-tl" viewBox="0 0 100 100" aria-hidden="true"><path d="M62 5A57 57 0 0 0 5 62"/><path d="M52 12A46.5 46.5 0 0 0 12 52" opacity="0.45"/><g class="orn-dots" opacity="0.85"><ellipse cx="41.5" cy="5.6" rx="4.3" ry="1.6" transform="rotate(-20 41.5 5.6)"/><ellipse cx="30.2" cy="11.1" rx="4.3" ry="1.6" transform="rotate(-32 30.2 11.1)"/><ellipse cx="19.6" cy="19.6" rx="4.3" ry="1.6" transform="rotate(-45 19.6 19.6)"/><ellipse cx="11.1" cy="30.2" rx="4.3" ry="1.6" transform="rotate(-58 11.1 30.2)"/><ellipse cx="5.6" cy="41.5" rx="4.3" ry="1.6" transform="rotate(-70 5.6 41.5)"/></g><g class="orn-buds" opacity="0.85"><circle cx="38.3" cy="13.5" r="1.9"/><circle cx="23.8" cy="23.8" r="1.9"/><circle cx="13.5" cy="38.3" r="1.9"/></g><circle cx="62" cy="5" r="1.7"/><circle cx="5" cy="62" r="1.7"/><path d="M13 8.5v10M8.8 12.3h8.4"/></svg>
+  <svg class="corner-orn c-tr" viewBox="0 0 100 100" aria-hidden="true"><path d="M62 5A57 57 0 0 0 5 62"/><path d="M52 12A46.5 46.5 0 0 0 12 52" opacity="0.45"/><g class="orn-dots" opacity="0.85"><ellipse cx="41.5" cy="5.6" rx="4.3" ry="1.6" transform="rotate(-20 41.5 5.6)"/><ellipse cx="30.2" cy="11.1" rx="4.3" ry="1.6" transform="rotate(-32 30.2 11.1)"/><ellipse cx="19.6" cy="19.6" rx="4.3" ry="1.6" transform="rotate(-45 19.6 19.6)"/><ellipse cx="11.1" cy="30.2" rx="4.3" ry="1.6" transform="rotate(-58 11.1 30.2)"/><ellipse cx="5.6" cy="41.5" rx="4.3" ry="1.6" transform="rotate(-70 5.6 41.5)"/></g><g class="orn-buds" opacity="0.85"><circle cx="38.3" cy="13.5" r="1.9"/><circle cx="23.8" cy="23.8" r="1.9"/><circle cx="13.5" cy="38.3" r="1.9"/></g><circle cx="62" cy="5" r="1.7"/><circle cx="5" cy="62" r="1.7"/><path d="M13 8.5v10M8.8 12.3h8.4"/></svg>
+  <svg class="corner-orn c-bl" viewBox="0 0 100 100" aria-hidden="true"><path d="M62 5A57 57 0 0 0 5 62"/><path d="M52 12A46.5 46.5 0 0 0 12 52" opacity="0.45"/><g class="orn-dots" opacity="0.85"><ellipse cx="41.5" cy="5.6" rx="4.3" ry="1.6" transform="rotate(-20 41.5 5.6)"/><ellipse cx="30.2" cy="11.1" rx="4.3" ry="1.6" transform="rotate(-32 30.2 11.1)"/><ellipse cx="19.6" cy="19.6" rx="4.3" ry="1.6" transform="rotate(-45 19.6 19.6)"/><ellipse cx="11.1" cy="30.2" rx="4.3" ry="1.6" transform="rotate(-58 11.1 30.2)"/><ellipse cx="5.6" cy="41.5" rx="4.3" ry="1.6" transform="rotate(-70 5.6 41.5)"/></g><g class="orn-buds" opacity="0.85"><circle cx="38.3" cy="13.5" r="1.9"/><circle cx="23.8" cy="23.8" r="1.9"/><circle cx="13.5" cy="38.3" r="1.9"/></g><circle cx="62" cy="5" r="1.7"/><circle cx="5" cy="62" r="1.7"/><path d="M13 8.5v10M8.8 12.3h8.4"/></svg>
+  <svg class="corner-orn c-br" viewBox="0 0 100 100" aria-hidden="true"><path d="M62 5A57 57 0 0 0 5 62"/><path d="M52 12A46.5 46.5 0 0 0 12 52" opacity="0.45"/><g class="orn-dots" opacity="0.85"><ellipse cx="41.5" cy="5.6" rx="4.3" ry="1.6" transform="rotate(-20 41.5 5.6)"/><ellipse cx="30.2" cy="11.1" rx="4.3" ry="1.6" transform="rotate(-32 30.2 11.1)"/><ellipse cx="19.6" cy="19.6" rx="4.3" ry="1.6" transform="rotate(-45 19.6 19.6)"/><ellipse cx="11.1" cy="30.2" rx="4.3" ry="1.6" transform="rotate(-58 11.1 30.2)"/><ellipse cx="5.6" cy="41.5" rx="4.3" ry="1.6" transform="rotate(-70 5.6 41.5)"/></g><g class="orn-buds" opacity="0.85"><circle cx="38.3" cy="13.5" r="1.9"/><circle cx="23.8" cy="23.8" r="1.9"/><circle cx="13.5" cy="38.3" r="1.9"/></g><circle cx="62" cy="5" r="1.7"/><circle cx="5" cy="62" r="1.7"/><path d="M13 8.5v10M8.8 12.3h8.4"/></svg>
+
+  <div class="petal-field" id="petalField" aria-hidden="true"></div>
+
+  <div class="cover-card-container">
+    <div class="cover-top">
+      <div class="cover-dove" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="currentColor"><path d="M54 14c-6 0-10 3-13 7-2-6-8-10-16-10 3 2 5 5 5 9-8-2-16 1-22 8 6-2 11-2 15 0-6 3-10 9-11 17 5-6 11-9 17-9 8 0 14-4 17-10h10l4-6-6-2-1-4h1z"/></svg>
+      </div>
+      <p class="cover-verse"><em>&ldquo;The Lord has made everything beautiful in His time.&rdquo;</em></p>
+      <p class="cover-verse-ref">ECCLESIASTES 3:11</p>
+      <div class="cover-divider" aria-hidden="true">
+        <span class="cd-line"></span>
+        <svg class="cd-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 2h-3v7.5H3v3h7.5V22h3v-9.5H21v-3h-7.5V2z"/></svg>
+        <span class="cd-line"></span>
+      </div>
     </div>
     <div class="cover-names-block">
-      <div class="cover-names">Sonet <span class="cover-amp">&amp;</span> Greta</div>
-      <div class="cover-label">WEDDING INVITATION</div>
+      <h1 class="cover-couple-name">Sonet<span class="cover-ampersand">&amp;</span>Greta</h1>
+      <p class="cover-label">Wedding Invitation</p>
     </div>
-    <button class="open-invitation-btn" id="openInvitationBtn">OPEN INVITATION</button>
+    <button class="open-invitation-btn" id="openInvitationBtn">Open Invitation</button>
   </div>
 </div>
 
@@ -111,21 +121,10 @@
     </div>
     <div class="std-wrap" id="stdWrap">
       <div class="std-env" id="stdEnv">
-        <img src="./assets/calendar-card-final.png" alt="Save the Date — Sonet and Greta, 12 September 2026" />
+        <img src="./assets/envelope.png" alt="Sealed invitation envelope — tap to reveal our special day" />
       </div>
       <div class="std-card" id="stdCard">
-        <div class="cal-inner">
-          <div class="cal-eyebrow">MARK YOUR CALENDAR</div>
-          <div class="cal-day">SATURDAY</div>
-          <div class="cal-date">12 September<br>2026</div>
-          <div class="gold-rule sm" style="margin:1rem auto;width:55%"><span class="gr-line"></span><span class="gr-cross">&#10011;</span><span class="gr-line"></span></div>
-          <div class="cal-time-row">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-            <span>4:00 PM</span>
-          </div>
-          <div class="cal-venue">St. John the Baptist Church,<br>Moonnumury</div>
-          <div class="cal-recep">RECEPTION &nbsp;·&nbsp; EDEN BANQUET HALL<br>KODUNGALLUR</div>
-        </div>
+        <img src="./assets/calendar-card-final.png" alt="Save the Date — Sonet &amp; Greta, 12 September 2026, Saturday. Holy Mass 4:00 PM at St. John the Baptist Church, Moonnumury. Reception 6:30 PM at Eden Banquet Hall, Kodunga." class="cal-card-img" />
       </div>
     </div>
     <button class="std-tap-btn" id="stdTapBtn">TAP TO REVEAL OUR SPECIAL DAY</button>
