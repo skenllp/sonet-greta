@@ -258,11 +258,28 @@
       <span class="wc-c c-bl">?</span><span class="wc-c c-br">?</span>
       <div class="wf-field">
         <label class="wf-lbl" for="wishName">YOUR NAME</label>
-        <input class="wf-inp" id="wishName" type="text" placeholder="e.g. Uncle Thomas &amp; Family"/>
+        <input class="wf-inp" id="wishName" type="text" placeholder="e.g. Uncle Thomas & Family"/>
       </div>
       <div class="wf-field">
         <label class="wf-lbl" for="wishMsg">YOUR BLESSING OR PRAYER</label>
-        <textarea class="wf-ta" id="wishMsg" rows="5" placeholder="Dear Sonet &amp; Greeta,&#10;&#10;May God bless your holy union..."></textarea>
+        <textarea class="wf-ta" id="wishMsg" rows="5" placeholder="Dear Sonet & Greeta,&#10;&#10;May God bless your holy union..."></textarea>
+      </div>
+      <button class="wf-custom-btn" id="writeCustomBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+          <path d="M12 20h9M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+        </svg>
+        WRITE CUSTOM
+      </button>
+      <div class="preset-blessings" id="presetBlessings">
+        <button class="preset-btn" data-blessing="May God bless your holy union with endless love, peace, and joy. Wishing you a lifetime of faith, laughter, and togetherness.">
+          May God bless your holy union with endless love, peace, and joy. Wishing you a lifetime of faith, laughter, and togetherness.
+        </button>
+        <button class="preset-btn" data-blessing="Congratulations on your wedding! May your journey together be filled with love, understanding, and countless blessings from above.">
+          Congratulations on your wedding! May your journey together be filled with love, understanding, and countless blessings from above.
+        </button>
+        <button class="preset-btn" data-blessing="Wishing you both a beautiful life together filled with God's grace, abundant happiness, and everlasting love.">
+          Wishing you both a beautiful life together filled with God's grace, abundant happiness, and everlasting love.
+        </button>
       </div>
       <button class="wf-btn" id="sendWishBtn">SEND BLESSING</button>
       <div class="wf-ty" id="wishTY" style="display:none">&#128570; Thank you for your prayers and wishes!</div>

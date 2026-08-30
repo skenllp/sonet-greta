@@ -228,3 +228,85 @@
     });
   }
 })();
+
+
+/* ══════════════════════════════════════════════════════════════
+   PRESET BLESSINGS & WHATSAPP
+   ══════════════════════════════════════════════════════════════ */
+(function() {
+  const writeCustomBtn = document.getElementById("writeCustomBtn");
+  const presetBlessings = document.getElementById("presetBlessings");
+  const wishMsg = document.getElementById("wishMsg");
+  const wishName = document.getElementById("wishName");
+  const sendWishBtn = document.getElementById("sendWishBtn");
+  const presetButtons = document.querySelectorAll(".preset-btn");
+  
+  let selectedBlessing = "";
+  let isCustomMode = false;
+  
+  // Initially show presets, hide textarea
+  if (wishMsg && presetBlessings) {
+    wishMsg.parentElement.style.display = "none";
+  }
+  
+  // Write Custom button toggle
+  if (writeCustomBtn) {
+    writeCustomBtn.addEventListener("click", function() {
+      isCustomMode = !isCustomMode;
+      if (isCustomMode) {
+        wishMsg.parentElement.style.display = "block";
+        presetBlessings.style.display = "none";
+        writeCustomBtn.textContent = "← BACK TO PRESETS";
+        selectedBlessing = "";
+      } else {
+        wishMsg.parentElement.style.display = "none";
+        presetBlessings.style.display = "flex";
+        writeCustomBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg> WRITE CUSTOM';
+        wishMsg.value = "";
+      }
+    });
+  }
+  
+  // Preset blessing selection
+  presetButtons.forEach(function(btn) {
+    btn.addEventListener("click", function() {
+      presetButtons.forEach(function(b) {
+        b.classList.remove("selected");
+      });
+      btn.classList.add("selected");
+      selectedBlessing = btn.getAttribute("data-blessing");
+    });
+  });
+  
+  // Send blessing via WhatsApp
+  if (sendWishBtn) {
+    sendWishBtn.addEventListener("click", function() {
+      const name = wishName.value.trim();
+      let message = "";
+      
+      if (isCustomMode) {
+        message = wishMsg.value.trim();
+      } else {
+        message = selectedBlessing;
+      }
+      
+      if (!name) {
+        alert("Please enter your name");
+        return;
+      }
+      
+      if (!message) {
+        alert("Please select a blessing or write a custom message");
+        return;
+      }
+      
+      // Format WhatsApp message
+      const whatsappMessage = `*${name}*\n\n${message}\n\n— Blessings for Sonet & Greeta`;
+      const whatsappNumber = "918606111281";
+      const whatsappURL = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`;
+      
+      // Open WhatsApp
+      window.open(whatsappURL, "_blank");
+    });
+  }
+})();
